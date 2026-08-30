@@ -95,6 +95,8 @@
         "directMode": "Direct Mode",
         "group": "Group",
         "proxy": "Proxy",
+        "searchProxy": "Search global nodes",
+        "noMatchingProxy": "No matching nodes",
         "noActiveNode": "No active proxy node"
       }
     },

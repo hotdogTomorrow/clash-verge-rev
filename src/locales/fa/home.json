@@ -95,6 +95,8 @@
         "directMode": "حالت مستقیم",
         "group": "Group",
         "proxy": "Proxy",
+        "searchProxy": "جستجوی گره‌های سراسری",
+        "noMatchingProxy": "گره منطبقی یافت نشد",
         "noActiveNode": "No active proxy node"
       }
     },

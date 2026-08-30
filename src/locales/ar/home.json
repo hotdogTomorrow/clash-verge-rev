@@ -95,6 +95,8 @@
         "directMode": "الوضع المباشر",
         "group": "Group",
         "proxy": "Proxy",
+        "searchProxy": "البحث في العُقد العالمية",
+        "noMatchingProxy": "لا توجد عُقد مطابقة",
         "noActiveNode": "No active proxy node"
       }
     },

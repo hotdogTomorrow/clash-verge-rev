@@ -4,6 +4,7 @@ import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined'
 import LanguageOutlinedIcon from '@mui/icons-material/LanguageOutlined'
 import LockOpenOutlinedIcon from '@mui/icons-material/LockOpenOutlined'
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
+import SpeedOutlinedIcon from '@mui/icons-material/SpeedOutlined'
 import SubjectOutlinedIcon from '@mui/icons-material/SubjectOutlined'
 import WifiOutlinedIcon from '@mui/icons-material/WifiOutlined'
 import { Box } from '@mui/material'
@@ -136,6 +137,11 @@ export const navItems: NavigationItem[] = [
     ...navigationItems.proxies,
     icon: [<WifiOutlinedIcon key="mui" />, <ProxiesSvg key="svg" />],
     ...createLazyRoute(() => import('./proxies')),
+  },
+  {
+    ...navigationItems.speedtest,
+    icon: [<SpeedOutlinedIcon key="mui" />, <SpeedOutlinedIcon key="svg" />],
+    ...createLazyRoute(() => import('./speedtest'), 'speedtest'),
   },
   {
     ...navigationItems.profiles,

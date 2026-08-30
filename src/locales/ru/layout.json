@@ -4,6 +4,7 @@
       "tabs": {
         "home": "Главная",
         "proxies": "Прокси",
+        "speedtest": "Тест скорости",
         "profiles": "Профили",
         "connections": "Соединения",
         "rules": "Правила",

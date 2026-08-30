@@ -3,6 +3,7 @@ import dayjs from 'dayjs'
 import { getProxies, getProxyProviders } from 'tauri-plugin-mihomo-api'
 
 import { showNotice } from '@/services/notice-service'
+import { SPEEDTEST_GROUP_PREFIX } from '@/services/speedtest'
 import { debugLog } from '@/utils/debug'
 
 export async function copyClashEnv() {
@@ -174,7 +175,11 @@ export async function calcuProxies(): Promise<{
   let groups: IProxyGroupItem[] = Object.values(proxyRecord).reduce<
     IProxyGroupItem[]
   >((acc, each) => {
-    if (each?.name !== 'GLOBAL' && each?.all) {
+    if (
+      each?.name !== 'GLOBAL' &&
+      !each?.name?.startsWith(SPEEDTEST_GROUP_PREFIX) &&
+      each?.all
+    ) {
       acc.push({
         ...each,
         all: each.all!.map((item) => generateItem(item)),
@@ -188,7 +193,7 @@ export async function calcuProxies(): Promise<{
     const globalGroups: IProxyGroupItem[] = global.all.reduce<
       IProxyGroupItem[]
     >((acc, name) => {
-      if (proxyRecord[name]?.all) {
+      if (!name.startsWith(SPEEDTEST_GROUP_PREFIX) && proxyRecord[name]?.all) {
         acc.push({
           ...proxyRecord[name],
           all: proxyRecord[name].all!.map((item) => generateItem(item)),

@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "单线程测速",
+    "kicker": "分阶段节点性能测试",
+    "headline": "看清每个节点真实的起速与上限。",
+    "description": "每个节点始终只使用一个下载流，多个节点严格串行。短传输反映起速，独立的容量阶段不受高延迟小包影响，并通过时间与流量双上限逼近持续速率。"
+  },
+  "controls": {
+    "profile": "测速档位",
+    "profileHint": "选择精度和单节点流量上限",
+    "execution": "节点调度",
+    "executionHint": "逐个测速，避免节点之间争抢本地带宽",
+    "sequential": "严格串行",
+    "nodes": "选择节点",
+    "selected": "已选择 {{count}} 个",
+    "search": "搜索节点、协议或 Provider"
+  },
+  "modes": {
+    "quick": {
+      "label": "轻量",
+      "description": "一次小文件和最长 2 秒容量测试；每节点上限 8 MiB，适合快速初筛。"
+    },
+    "balanced": {
+      "label": "标准",
+      "description": "两次小文件、一次限时探测和最长 4 秒容量测试；每节点上限 32 MiB。"
+    },
+    "extreme": {
+      "label": "极限",
+      "description": "按延迟延长容量窗口，最长 6 秒、上限 128 MiB，适合高延迟高速线路。"
+    }
+  },
+  "groups": {
+    "all": "全部节点 · {{count}}"
+  },
+  "actions": {
+    "selectVisible": "选择当前可见节点",
+    "clear": "清空选择",
+    "start": "测试 {{count}} 个节点",
+    "stop": "停止测速"
+  },
+  "labels": {
+    "current": "当前"
+  },
+  "metrics": {
+    "fastest": "最快持续速率",
+    "sustained": "持续速率 P90",
+    "startup": "小包起速",
+    "peak": "峰值",
+    "latency": "TTFB",
+    "jitter": "抖动",
+    "traffic": "已用流量"
+  },
+  "summary": {
+    "completed": "已完成"
+  },
+  "status": {
+    "idle": "待选择",
+    "queued": "排队中",
+    "running": "测速中",
+    "completed": "已完成",
+    "failed": "失败",
+    "cancelled": "已停止"
+  },
+  "phases": {
+    "latency": "测量延迟",
+    "startup": "测量小包起速",
+    "probe": "探测线路容量",
+    "capacity": "测量极限速率"
+  },
+  "confidence": {
+    "stable": {
+      "label": "已稳定",
+      "description": "最终滚动窗口已收敛，持续速率结果可信。"
+    },
+    "estimated": {
+      "label": "估算值",
+      "description": "达到时间或流量上限时既未明显上升也未形成稳定平台，结果为估算值。"
+    },
+    "lowerBound": {
+      "label": "仍在起速",
+      "description": "传输结束时速率仍在上升，当前持续速率是已测得的下限。"
+    }
+  },
+  "empty": {
+    "loading": "正在加载代理节点…",
+    "noNodes": "没有符合条件的可测速节点",
+    "hint": "可切换节点组或调整搜索条件。"
+  }
+}

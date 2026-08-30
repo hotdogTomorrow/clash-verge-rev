@@ -17,6 +17,11 @@ const fn should_wait_for_service(tun_enabled: bool, service_ready: bool, is_admi
     tun_enabled && !service_ready && !is_admin
 }
 
+#[cfg(any(feature = "verge-dev", test))]
+const fn development_prefers_sidecar(tun_enabled: bool) -> bool {
+    !tun_enabled
+}
+
 /// sidecar→service 交接结果
 #[cfg(target_os = "windows")]
 enum HandoffOutcome {
@@ -130,6 +135,20 @@ impl CoreManager {
     }
 
     async fn prepare_startup(&self) {
+        #[cfg(feature = "verge-dev")]
+        {
+            let tun_enabled = Config::verge().await.latest_arc().enable_tun_mode.unwrap_or(false);
+            if development_prefers_sidecar(tun_enabled) {
+                logging!(
+                    info,
+                    Type::Core,
+                    "development build with TUN disabled; using the bundled sidecar"
+                );
+                self.set_running_mode(RunningMode::Sidecar);
+                return;
+            }
+        }
+
         #[cfg(target_os = "windows")]
         self.wait_for_service_if_needed().await;
         self.set_running_mode(match SERVICE_MANAGER.current().await {
@@ -320,7 +339,7 @@ impl CoreManager {
 
 #[cfg(test)]
 mod tests {
-    use super::should_wait_for_service;
+    use super::{development_prefers_sidecar, should_wait_for_service};
 
     #[test]
     fn service_wait_is_only_required_for_non_admin_tun() {
@@ -328,5 +347,11 @@ mod tests {
         assert!(!should_wait_for_service(true, false, true));
         assert!(!should_wait_for_service(true, true, false));
         assert!(!should_wait_for_service(false, false, false));
+    }
+
+    #[test]
+    fn development_uses_sidecar_when_tun_is_disabled() {
+        assert!(development_prefers_sidecar(false));
+        assert!(!development_prefers_sidecar(true));
     }
 }

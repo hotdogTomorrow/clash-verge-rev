@@ -95,6 +95,8 @@
         "directMode": "Туры режим",
         "group": "Group",
         "proxy": "Proxy",
+        "searchProxy": "Глобаль төеннәрне эзләү",
+        "noMatchingProxy": "Туры килгән төен юк",
         "noActiveNode": "No active proxy node"
       }
     },

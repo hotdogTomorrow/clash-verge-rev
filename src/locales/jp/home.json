@@ -95,6 +95,8 @@
         "directMode": "直接接続モード",
         "group": "プロキシグループ",
         "proxy": "ノード",
+        "searchProxy": "グローバルノードを検索",
+        "noMatchingProxy": "一致するノードがありません",
         "noActiveNode": "アクティブなプロキシノードがありません。"
       }
     },

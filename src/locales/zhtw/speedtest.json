@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "單執行緒測速",
+    "kicker": "分階段節點效能測試",
+    "headline": "看清每個節點真實的起速與上限。",
+    "description": "每個節點始終只使用一個下載串流，多個節點嚴格依序測試。短傳輸反映起速，獨立的容量階段不受高延遲小包影響，並透過時間與流量雙重上限逼近持續速率。"
+  },
+  "controls": {
+    "profile": "測速檔位",
+    "profileHint": "選擇精度和單節點流量上限",
+    "execution": "節點排程",
+    "executionHint": "逐一測速，避免節點之間爭搶本機頻寬",
+    "sequential": "嚴格依序",
+    "nodes": "選擇節點",
+    "selected": "已選擇 {{count}} 個",
+    "search": "搜尋節點、協定或 Provider"
+  },
+  "modes": {
+    "quick": {
+      "label": "輕量",
+      "description": "一次小檔案和最長 2 秒容量測試；每節點上限 8 MiB，適合快速初篩。"
+    },
+    "balanced": {
+      "label": "標準",
+      "description": "兩次小檔案、一次限時探測和最長 4 秒容量測試；每節點上限 32 MiB。"
+    },
+    "extreme": {
+      "label": "極限",
+      "description": "依延遲延長容量視窗，最長 6 秒、上限 128 MiB，適合高延遲高速線路。"
+    }
+  },
+  "groups": {
+    "all": "全部節點 · {{count}}"
+  },
+  "actions": {
+    "selectVisible": "選擇目前可見節點",
+    "clear": "清除選擇",
+    "start": "測試 {{count}} 個節點",
+    "stop": "停止測速"
+  },
+  "labels": {
+    "current": "目前"
+  },
+  "metrics": {
+    "fastest": "最快持續速率",
+    "sustained": "持續速率 P90",
+    "startup": "小包起速",
+    "peak": "峰值",
+    "latency": "TTFB",
+    "jitter": "抖動",
+    "traffic": "已用流量"
+  },
+  "summary": {
+    "completed": "已完成"
+  },
+  "status": {
+    "idle": "待選擇",
+    "queued": "排隊中",
+    "running": "測速中",
+    "completed": "已完成",
+    "failed": "失敗",
+    "cancelled": "已停止"
+  },
+  "phases": {
+    "latency": "測量延遲",
+    "startup": "測量小包起速",
+    "probe": "探測線路容量",
+    "capacity": "測量極限速率"
+  },
+  "confidence": {
+    "stable": {
+      "label": "已穩定",
+      "description": "最終滾動視窗已收斂，持續速率結果可信。"
+    },
+    "estimated": {
+      "label": "估算值",
+      "description": "達到時間或流量上限時既未明顯上升也未形成穩定平台，結果為估算值。"
+    },
+    "lowerBound": {
+      "label": "仍在起速",
+      "description": "傳輸結束時速率仍在上升，目前持續速率是已測得的下限。"
+    }
+  },
+  "empty": {
+    "loading": "正在載入代理節點…",
+    "noNodes": "沒有符合條件的可測速節點",
+    "hint": "可切換節點群組或調整搜尋條件。"
+  }
+}

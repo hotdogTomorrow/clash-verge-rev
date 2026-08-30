@@ -4,6 +4,7 @@
       "tabs": {
         "home": "Hogar",
         "proxies": "Proxies",
+        "speedtest": "Prueba de velocidad",
         "profiles": "Perfiles",
         "connections": "Conexiones",
         "rules": "Normas",

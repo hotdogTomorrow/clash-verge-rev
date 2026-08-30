@@ -95,6 +95,8 @@
         "directMode": "Direct Mode",
         "group": "Proxy-Gruppe",
         "proxy": "Knoten",
+        "searchProxy": "Globale Knoten suchen",
+        "noMatchingProxy": "Keine passenden Knoten",
         "noActiveNode": "Kein aktiver Proxy-Knoten"
       }
     },

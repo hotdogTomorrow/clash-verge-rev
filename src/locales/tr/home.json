@@ -95,6 +95,8 @@
         "directMode": "Doğrudan Mod",
         "group": "Grup",
         "proxy": "Vekil",
+        "searchProxy": "Küresel düğümleri ara",
+        "noMatchingProxy": "Eşleşen düğüm yok",
         "noActiveNode": "Aktif vekil düğümü yok"
       }
     },

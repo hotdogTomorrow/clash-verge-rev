@@ -3,6 +3,7 @@ import {
   AccessTimeRounded,
   ChevronRight,
   NetworkCheckRounded,
+  SearchRounded,
   WifiOff as SignalError,
   SignalWifi3Bar as SignalGood,
   SignalWifi2Bar as SignalMedium,
@@ -18,9 +19,12 @@ import {
   Chip,
   FormControl,
   IconButton,
+  InputAdornment,
   InputLabel,
+  ListSubheader,
   MenuItem,
   Select,
+  TextField,
   type SelectChangeEvent,
   Tooltip,
   Typography,
@@ -45,6 +49,7 @@ import {
   useRulesData,
 } from '@/providers/app-data-context'
 import delayManager from '@/services/delay'
+import { SPEEDTEST_GROUP_PREFIX } from '@/services/speedtest'
 import { debugLog } from '@/utils/debug'
 
 // 本地存储的键名
@@ -193,6 +198,7 @@ export const CurrentProxyCard = () => {
     return savedSortType ? (Number(savedSortType) as ProxySortType) : 0
   })
   const [delaySortRefresh, setDelaySortRefresh] = useState(0)
+  const [proxySearch, setProxySearch] = useState('')
 
   const normalizePolicyName = useCallback(
     (value?: string | null) => (typeof value === 'string' ? value.trim() : ''),
@@ -667,7 +673,11 @@ export const CurrentProxyCard = () => {
       const allProxies = proxies.global.all
         .filter((p: any) => {
           const name = typeof p === 'string' ? p : p.name
-          return name !== 'DIRECT' && name !== 'REJECT'
+          return (
+            name !== 'DIRECT' &&
+            name !== 'REJECT' &&
+            !name.startsWith(SPEEDTEST_GROUP_PREFIX)
+          )
         })
         .map((p: any) => (typeof p === 'string' ? p : p.name))
 
@@ -772,7 +782,11 @@ export const CurrentProxyCard = () => {
       const options = proxies.global.all
         .filter((p: any) => {
           const name = typeof p === 'string' ? p : p.name
-          return name !== 'DIRECT' && name !== 'REJECT'
+          return (
+            name !== 'DIRECT' &&
+            name !== 'REJECT' &&
+            !name.startsWith(SPEEDTEST_GROUP_PREFIX)
+          )
         })
         .map((p: any) => ({
           name: typeof p === 'string' ? p : p.name,
@@ -802,6 +816,17 @@ export const CurrentProxyCard = () => {
     delaySortRefresh,
     defaultLatencyTimeout,
   ])
+
+  const visibleProxyOptions = useMemo(() => {
+    if (!isGlobalMode) return proxyOptions
+
+    const query = proxySearch.trim().toLocaleLowerCase()
+    if (!query) return proxyOptions
+
+    return proxyOptions.filter((proxy) =>
+      proxy.name.toLocaleLowerCase().includes(query),
+    )
+  }, [isGlobalMode, proxyOptions, proxySearch])
 
   // 获取排序图标
   const getSortIcon = (): React.ReactElement => {
@@ -996,8 +1021,14 @@ export const CurrentProxyCard = () => {
               label={t('home.components.currentProxy.labels.proxy')}
               disabled={isDirectMode}
               renderValue={renderProxyValue}
+              onOpen={() => setProxySearch('')}
+              onClose={() => setProxySearch('')}
               MenuProps={{
+                autoFocus: false,
                 slotProps: {
+                  list: {
+                    autoFocusItem: false,
+                  },
                   paper: {
                     style: {
                       maxHeight: 500,
@@ -1006,45 +1037,87 @@ export const CurrentProxyCard = () => {
                 },
               }}
             >
-              {isDirectMode
-                ? null
-                : proxyOptions.map((proxy) => {
-                    const delayValue =
-                      state.proxyData.records[proxy.name] &&
-                      state.selection.group
-                        ? delayManager.getDelayFix(
-                            state.proxyData.records[proxy.name],
-                            state.selection.group,
-                          )
-                        : -1
-                    return (
-                      <MenuItem
-                        key={proxy.name}
-                        value={proxy.name}
+              {isGlobalMode && (
+                <ListSubheader
+                  sx={{
+                    px: 1.5,
+                    py: 1,
+                    borderBottom: `1px solid ${alpha(theme.palette.divider, 0.7)}`,
+                    bgcolor: 'background.paper',
+                  }}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <TextField
+                    autoFocus
+                    fullWidth
+                    size="small"
+                    value={proxySearch}
+                    placeholder={t(
+                      'home.components.currentProxy.labels.searchProxy',
+                    )}
+                    onChange={(event) => setProxySearch(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key !== 'Escape') event.stopPropagation()
+                    }}
+                    slotProps={{
+                      htmlInput: {
+                        'aria-label': t(
+                          'home.components.currentProxy.labels.searchProxy',
+                        ),
+                      },
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <SearchRounded fontSize="small" />
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                  />
+                </ListSubheader>
+              )}
+              {!isDirectMode &&
+                visibleProxyOptions.map((proxy) => {
+                  const delayValue =
+                    state.proxyData.records[proxy.name] && state.selection.group
+                      ? delayManager.getDelayFix(
+                          state.proxyData.records[proxy.name],
+                          state.selection.group,
+                        )
+                      : -1
+                  return (
+                    <MenuItem
+                      key={proxy.name}
+                      value={proxy.name}
+                      sx={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        width: '100%',
+                        pr: 1,
+                      }}
+                    >
+                      <Typography noWrap sx={{ flex: 1, mr: 1 }}>
+                        {proxy.name}
+                      </Typography>
+                      <Chip
+                        size="small"
+                        label={delayManager.formatDelay(delayValue)}
+                        color={convertDelayColor(delayValue)}
                         sx={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          width: '100%',
-                          pr: 1,
+                          minWidth: '60px',
+                          height: '22px',
+                          flexShrink: 0,
                         }}
-                      >
-                        <Typography noWrap sx={{ flex: 1, mr: 1 }}>
-                          {proxy.name}
-                        </Typography>
-                        <Chip
-                          size="small"
-                          label={delayManager.formatDelay(delayValue)}
-                          color={convertDelayColor(delayValue)}
-                          sx={{
-                            minWidth: '60px',
-                            height: '22px',
-                            flexShrink: 0,
-                          }}
-                        />
-                      </MenuItem>
-                    )
-                  })}
+                      />
+                    </MenuItem>
+                  )
+                })}
+              {isGlobalMode && visibleProxyOptions.length === 0 && (
+                <MenuItem disabled>
+                  {t('home.components.currentProxy.labels.noMatchingProxy')}
+                </MenuItem>
+              )}
             </Select>
           </FormControl>
         </Box>

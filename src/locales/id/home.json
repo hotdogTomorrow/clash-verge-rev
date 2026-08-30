@@ -95,6 +95,8 @@
         "directMode": "Mode Langsung",
         "group": "Group",
         "proxy": "Proxy",
+        "searchProxy": "Cari node global",
+        "noMatchingProxy": "Tidak ada node yang cocok",
         "noActiveNode": "No active proxy node"
       }
     },

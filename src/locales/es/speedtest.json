@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "Prueba de velocidad de un solo flujo",
+    "kicker": "Evaluación adaptativa de nodos",
+    "headline": "Descubre cómo acelera realmente cada nodo.",
+    "description": "Un flujo por nodo; los nodos se prueban estrictamente uno por uno para evitar competir por el ancho de banda local. Las cargas adaptativas de Cloudflare miden el arranque y el rendimiento sostenido sin desperdiciar tráfico."
+  },
+  "controls": {
+    "profile": "Perfil de prueba",
+    "profileHint": "Elige la precisión y el límite de tráfico por nodo",
+    "execution": "Programación de nodos",
+    "executionHint": "Prueba un nodo a la vez para evitar competir por el ancho de banda local",
+    "sequential": "Estrictamente secuencial",
+    "nodes": "Elegir nodos",
+    "selected": "{{count}} seleccionados",
+    "search": "Buscar nodo, tipo o proveedor"
+  },
+  "modes": {
+    "quick": {
+      "label": "Rápida",
+      "description": "Ideal para revisar grupos grandes con un máximo de 8 MiB por nodo."
+    },
+    "balanced": {
+      "label": "Equilibrada",
+      "description": "Opción adaptativa predeterminada con límite de 32 MiB; los nodos lentos suelen consumir mucho menos."
+    },
+    "extreme": {
+      "label": "Extrema",
+      "description": "Muestras más largas y hasta 128 MiB por nodo para enlaces muy rápidos."
+    }
+  },
+  "groups": {
+    "all": "Todos los nodos · {{count}}"
+  },
+  "actions": {
+    "selectVisible": "Seleccionar nodos visibles",
+    "clear": "Limpiar selección",
+    "start": "Probar {{count}} nodos",
+    "stop": "Detener prueba"
+  },
+  "labels": {
+    "current": "Actual"
+  },
+  "metrics": {
+    "fastest": "Mayor velocidad sostenida",
+    "sustained": "Sostenida P90",
+    "startup": "Arranque",
+    "peak": "Pico",
+    "latency": "TTFB",
+    "jitter": "Variación",
+    "traffic": "Tráfico usado"
+  },
+  "summary": {
+    "completed": "Completadas"
+  },
+  "status": {
+    "idle": "Listo",
+    "queued": "En cola",
+    "running": "Probando",
+    "completed": "Finalizado",
+    "failed": "Falló",
+    "cancelled": "Detenido"
+  },
+  "phases": {
+    "latency": "Midiendo latencia",
+    "startup": "Midiendo arranque",
+    "probe": "Sondeando capacidad",
+    "capacity": "Midiendo el límite"
+  },
+  "confidence": {
+    "stable": {
+      "label": "Estable",
+      "description": "Las últimas ventanas convergieron; el rendimiento sostenido se considera estable."
+    },
+    "estimated": {
+      "label": "Estimado",
+      "description": "La prueba alcanzó su límite sin una subida clara ni una meseta estable; el resultado es una estimación."
+    },
+    "lowerBound": {
+      "label": "Aún subiendo",
+      "description": "La transferencia terminó antes de converger; la velocidad mostrada es un límite inferior medido."
+    }
+  },
+  "empty": {
+    "loading": "Cargando nodos proxy…",
+    "noNodes": "No hay nodos comprobables que coincidan",
+    "hint": "Cambia de grupo o ajusta el filtro de búsqueda."
+  }
+}

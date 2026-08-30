@@ -1,6 +1,6 @@
 [package]
 name = "clash-verge"
-version = "2.5.2"
+version = "2.5.2-speedtest.1"
 description = "clash verge"
 authors = ["zzzgydi", "Tunglies", "wonfen", "MystiPanda"]
 license = "GPL-3.0-only"
@@ -69,6 +69,7 @@ reqwest = { version = "0.13.4", features = [
   "gzip",
   "rustls",
   "form",
+  "stream",
 ] }
 regex = "1.12.4"
 sysproxy = { git = "https://github.com/clash-verge-rev/sysproxy-rs", features = [
@@ -111,7 +112,7 @@ rust_iso3166 = "0.2.0"
 dark-light = { git = "https://github.com/rust-dark-light/dark-light" }
 windows-sys.workspace = true
 bytes = "1.12.0"
-tokio-util = { version = "0.7.18", features = ["time"] }
+tokio-util = { version = "0.7.18", features = ["rt", "time"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = "0.6.4"

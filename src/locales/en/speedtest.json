@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "Single-stream Speed Test",
+    "kicker": "Phased node benchmark",
+    "headline": "See how every node actually accelerates.",
+    "description": "One stream per node, with nodes tested strictly one at a time. Short transfers measure responsiveness, while an independent time-and-traffic-bounded capacity phase measures sustained throughput without being stopped by high latency."
+  },
+  "controls": {
+    "profile": "Test profile",
+    "profileHint": "Choose the accuracy and per-node traffic ceiling",
+    "execution": "Node scheduling",
+    "executionHint": "Tests one node at a time to prevent local bandwidth contention",
+    "sequential": "Strictly sequential",
+    "nodes": "Choose nodes",
+    "selected": "{{count}} selected",
+    "search": "Search node, type, or provider"
+  },
+  "modes": {
+    "quick": {
+      "label": "Quick",
+      "description": "One short sample and up to 2 seconds of capacity measurement within an 8 MiB ceiling."
+    },
+    "balanced": {
+      "label": "Balanced",
+      "description": "Two short samples, a bounded probe, and up to 4 seconds of capacity measurement within a 32 MiB ceiling."
+    },
+    "extreme": {
+      "label": "Extreme",
+      "description": "A latency-aware capacity window of up to 6 seconds and 128 MiB for high-RTT or very fast links."
+    }
+  },
+  "groups": {
+    "all": "All nodes · {{count}}"
+  },
+  "actions": {
+    "selectVisible": "Select visible nodes",
+    "clear": "Clear selection",
+    "start": "Test {{count}} nodes",
+    "stop": "Stop test"
+  },
+  "labels": {
+    "current": "Current"
+  },
+  "metrics": {
+    "fastest": "Fastest sustained",
+    "sustained": "Sustained P90",
+    "startup": "Startup",
+    "peak": "Peak",
+    "latency": "TTFB",
+    "jitter": "Jitter",
+    "traffic": "Traffic used"
+  },
+  "summary": {
+    "completed": "Completed"
+  },
+  "status": {
+    "idle": "Ready",
+    "queued": "Queued",
+    "running": "Testing",
+    "completed": "Done",
+    "failed": "Failed",
+    "cancelled": "Stopped"
+  },
+  "phases": {
+    "latency": "Measuring latency",
+    "startup": "Testing startup",
+    "probe": "Probing capacity",
+    "capacity": "Measuring limit"
+  },
+  "confidence": {
+    "stable": {
+      "label": "Stable",
+      "description": "The final rolling windows converged; the sustained result is considered stable."
+    },
+    "estimated": {
+      "label": "Estimated",
+      "description": "The test reached its limit without a clear rise or stable plateau; the result is an estimate."
+    },
+    "lowerBound": {
+      "label": "Still rising",
+      "description": "The transfer ended before fully converging; the displayed sustained rate is a measured lower bound."
+    }
+  },
+  "empty": {
+    "loading": "Loading proxy nodes…",
+    "noNodes": "No matching testable nodes",
+    "hint": "Switch groups or adjust the search filter."
+  }
+}

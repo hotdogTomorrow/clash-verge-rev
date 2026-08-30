@@ -95,6 +95,8 @@
         "directMode": "直连模式",
         "group": "代理组",
         "proxy": "节点",
+        "searchProxy": "搜索全局节点",
+        "noMatchingProxy": "没有匹配的节点",
         "noActiveNode": "暂无激活的代理节点"
       }
     },

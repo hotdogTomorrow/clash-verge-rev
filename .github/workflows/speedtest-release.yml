@@ -1,0 +1,232 @@
+name: Speedtest Release Build
+
+on:
+  push:
+    tags:
+      - "speedtest-v*"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+  HUSKY: 0
+  NODE_OPTIONS: "--max_old_space_size=4096"
+  RUST_BACKTRACE: short
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate release metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Validate tag and package version
+        shell: bash
+        run: |
+          set -euo pipefail
+          package_version="$(jq -r .version package.json)"
+          expected_tag="speedtest-v${package_version}"
+          if [[ "${GITHUB_REF_NAME}" != "${expected_tag}" ]]; then
+            echo "Expected tag ${expected_tag}, received ${GITHUB_REF_NAME}." >&2
+            exit 1
+          fi
+
+  security-audit:
+    name: Audit release dependencies
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      checks: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Audit Rust dependencies
+        uses: rustsec/audit-check@69366f33c96575abad1ee0dba8212993eecbe998 # v2
+        with:
+          token: ${{ github.token }}
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        with:
+          run_install: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24.18.0"
+          cache: pnpm
+
+      - name: Audit production JavaScript dependencies
+        shell: bash
+        run: pnpm audit --prod --audit-level high
+
+  prepare-release:
+    name: Prepare draft release
+    needs: [validate, security-audit]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create draft release
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release edit "${GITHUB_REF_NAME}" \
+              --draft \
+              --prerelease \
+              --title "Clash Verge Rev ${GITHUB_REF_NAME}"
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              --draft \
+              --prerelease \
+              --title "Clash Verge Rev ${GITHUB_REF_NAME}" \
+              --notes "Privacy-hardened preview build with sequential, single-stream node speed testing and global-node search. These community binaries are not code-signed."
+          fi
+
+  build:
+    name: Build ${{ matrix.label }}
+    needs: prepare-release
+    permissions:
+      attestations: write
+      contents: write
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Windows x64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            bundles: nsis
+            asset_glob: target/x86_64-pc-windows-msvc/release/bundle/nsis/*-setup.exe
+          - label: Windows ARM64
+            os: windows-latest
+            target: aarch64-pc-windows-msvc
+            bundles: nsis
+            asset_glob: target/aarch64-pc-windows-msvc/release/bundle/nsis/*-setup.exe
+          - label: macOS Apple Silicon
+            os: macos-latest
+            target: aarch64-apple-darwin
+            bundles: dmg
+            asset_glob: target/aarch64-apple-darwin/release/bundle/dmg/*.dmg
+          - label: macOS Intel
+            os: macos-latest
+            target: x86_64-apple-darwin
+            bundles: dmg
+            asset_glob: target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
+          - label: Linux x64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            bundles: deb,rpm
+            asset_glob: |-
+              target/x86_64-unknown-linux-gnu/release/bundle/deb/*.deb
+              target/x86_64-unknown-linux-gnu/release/bundle/rpm/*.rpm
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master
+        with:
+          toolchain: "1.96.1"
+          targets: ${{ matrix.target }}
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libayatana-appindicator3-dev librsvg2-dev libwebkit2gtk-4.1-dev libxslt1.1 patchelf
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        with:
+          run_install: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24.18.0"
+          cache: pnpm
+
+      - name: Install dependencies and prepare sidecars
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm run prebuild "${{ matrix.target }}"
+
+      - name: Build application bundles
+        shell: bash
+        run: >-
+          pnpm tauri build
+          --target "${{ matrix.target }}"
+          --bundles "${{ matrix.bundles }}"
+          --config src-tauri/tauri.fork-release.conf.json
+          --no-sign
+
+      - name: Attest Windows bundles
+        if: runner.os == 'Windows'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: target/${{ matrix.target }}/release/bundle/nsis/*-setup.exe
+
+      - name: Attest macOS bundles
+        if: runner.os == 'macOS'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: target/${{ matrix.target }}/release/bundle/dmg/*.dmg
+
+      - name: Attest Linux bundles
+        if: runner.os == 'Linux'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: |-
+            target/${{ matrix.target }}/release/bundle/deb/*.deb
+            target/${{ matrix.target }}/release/bundle/rpm/*.rpm
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET_GLOB: ${{ matrix.asset_glob }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          assets=()
+          while IFS= read -r pattern; do
+            for asset in $pattern; do
+              assets+=("$asset")
+            done
+          done <<< "$ASSET_GLOB"
+          if (( ${#assets[@]} == 0 )); then
+            echo "No release assets were produced." >&2
+            exit 1
+          fi
+          gh release upload "${GITHUB_REF_NAME}" "${assets[@]}" --clobber
+
+  publish-release:
+    name: Publish release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish completed release
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh release edit "${GITHUB_REF_NAME}" --draft=false --prerelease

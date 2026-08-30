@@ -73,7 +73,9 @@ export interface TranslationResources {
             globalMode: string
             group: string
             noActiveNode: string
+            noMatchingProxy: string
             proxy: string
+            searchProxy: string
           }
           title: string
         }
@@ -191,6 +193,7 @@ export interface TranslationResources {
             proxies: string
             rules: string
             settings: string
+            speedtest: string
             unlock: string
           }
         }
@@ -1347,6 +1350,95 @@ export interface TranslationResources {
       window: {
         maximize: string
         minimize: string
+      }
+    }
+    speedtest: {
+      actions: {
+        clear: string
+        selectVisible: string
+        start: string
+        stop: string
+      }
+      confidence: {
+        estimated: {
+          description: string
+          label: string
+        }
+        lowerBound: {
+          description: string
+          label: string
+        }
+        stable: {
+          description: string
+          label: string
+        }
+      }
+      controls: {
+        execution: string
+        executionHint: string
+        nodes: string
+        profile: string
+        profileHint: string
+        search: string
+        selected: string
+        sequential: string
+      }
+      empty: {
+        hint: string
+        loading: string
+        noNodes: string
+      }
+      groups: {
+        all: string
+      }
+      labels: {
+        current: string
+      }
+      metrics: {
+        fastest: string
+        jitter: string
+        latency: string
+        peak: string
+        startup: string
+        sustained: string
+        traffic: string
+      }
+      modes: {
+        balanced: {
+          description: string
+          label: string
+        }
+        extreme: {
+          description: string
+          label: string
+        }
+        quick: {
+          description: string
+          label: string
+        }
+      }
+      page: {
+        description: string
+        headline: string
+        kicker: string
+        title: string
+      }
+      phases: {
+        capacity: string
+        latency: string
+        probe: string
+        startup: string
+      }
+      status: {
+        cancelled: string
+        completed: string
+        failed: string
+        idle: string
+        queued: string
+        running: string
+      }
+      summary: {
+        completed: string
       }
     }
     tests: {

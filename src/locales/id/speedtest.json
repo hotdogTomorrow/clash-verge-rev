@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "Uji Kecepatan Aliran Tunggal",
+    "kicker": "Tolok ukur node adaptif",
+    "headline": "Lihat kecepatan nyata setiap node.",
+    "description": "Satu aliran per node; beberapa node diuji satu per satu agar tidak berebut bandwidth lokal. Muatan Cloudflare adaptif mengukur performa awal dan throughput berkelanjutan tanpa membuang kuota."
+  },
+  "controls": {
+    "profile": "Profil pengujian",
+    "profileHint": "Pilih akurasi dan batas kuota per node",
+    "execution": "Penjadwalan node",
+    "executionHint": "Menguji satu node setiap kali untuk mencegah perebutan bandwidth lokal",
+    "sequential": "Sepenuhnya berurutan",
+    "nodes": "Pilih node",
+    "selected": "{{count}} dipilih",
+    "search": "Cari node, jenis, atau penyedia"
+  },
+  "modes": {
+    "quick": {
+      "label": "Cepat",
+      "description": "Cocok untuk memindai grup besar dengan maksimum 8 MiB per node."
+    },
+    "balanced": {
+      "label": "Seimbang",
+      "description": "Mode adaptif bawaan dengan batas 32 MiB; node lambat biasanya memakai jauh lebih sedikit."
+    },
+    "extreme": {
+      "label": "Ekstrem",
+      "description": "Sampel lebih panjang hingga 128 MiB per node untuk koneksi yang sangat cepat."
+    }
+  },
+  "groups": {
+    "all": "Semua node · {{count}}"
+  },
+  "actions": {
+    "selectVisible": "Pilih node yang terlihat",
+    "clear": "Hapus pilihan",
+    "start": "Uji {{count}} node",
+    "stop": "Hentikan pengujian"
+  },
+  "labels": {
+    "current": "Saat ini"
+  },
+  "metrics": {
+    "fastest": "Berkelanjutan tercepat",
+    "sustained": "Berkelanjutan P90",
+    "startup": "Kecepatan awal",
+    "peak": "Puncak",
+    "latency": "TTFB",
+    "jitter": "Jitter",
+    "traffic": "Kuota terpakai"
+  },
+  "summary": {
+    "completed": "Selesai"
+  },
+  "status": {
+    "idle": "Siap",
+    "queued": "Dalam antrean",
+    "running": "Menguji",
+    "completed": "Selesai",
+    "failed": "Gagal",
+    "cancelled": "Dihentikan"
+  },
+  "phases": {
+    "latency": "Mengukur latensi",
+    "startup": "Menguji kecepatan awal",
+    "probe": "Menyelidiki kapasitas",
+    "capacity": "Mengukur batas"
+  },
+  "confidence": {
+    "stable": {
+      "label": "Stabil",
+      "description": "Jendela pengukuran terakhir telah konvergen; hasil throughput berkelanjutan dianggap stabil."
+    },
+    "estimated": {
+      "label": "Perkiraan",
+      "description": "Pengujian mencapai batas tanpa kenaikan jelas atau plateau stabil; hasilnya merupakan perkiraan."
+    },
+    "lowerBound": {
+      "label": "Masih meningkat",
+      "description": "Transfer berakhir sebelum konvergen; kecepatan yang ditampilkan adalah batas bawah terukur."
+    }
+  },
+  "empty": {
+    "loading": "Memuat node proxy…",
+    "noNodes": "Tidak ada node yang dapat diuji dan cocok",
+    "hint": "Ganti grup atau sesuaikan filter pencarian."
+  }
+}

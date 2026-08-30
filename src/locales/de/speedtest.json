@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "Einzelstream-Geschwindigkeitstest",
+    "kicker": "Adaptiver Knoten-Benchmark",
+    "headline": "Erkenne, wie schnell jeder Knoten wirklich wird.",
+    "description": "Ein Stream pro Knoten; mehrere Knoten werden strikt nacheinander getestet, damit sie nicht um die lokale Bandbreite konkurrieren. Adaptive Cloudflare-Datenpakete zeigen mit kleinen Stichproben den Start und mit größeren den dauerhaften Durchsatz."
+  },
+  "controls": {
+    "profile": "Testprofil",
+    "profileHint": "Genauigkeit und Datenlimit pro Knoten wählen",
+    "execution": "Knotenplanung",
+    "executionHint": "Testet Knoten einzeln, um lokale Bandbreitenkonflikte zu vermeiden",
+    "sequential": "Strikt sequenziell",
+    "nodes": "Knoten auswählen",
+    "selected": "{{count}} ausgewählt",
+    "search": "Knoten, Typ oder Anbieter suchen"
+  },
+  "modes": {
+    "quick": {
+      "label": "Schnell",
+      "description": "Ideal zum Prüfen großer Gruppen mit maximal 8 MiB pro Knoten."
+    },
+    "balanced": {
+      "label": "Ausgewogen",
+      "description": "Adaptive Standardeinstellung mit 32 MiB Obergrenze; langsame Knoten verbrauchen meist deutlich weniger."
+    },
+    "extreme": {
+      "label": "Extrem",
+      "description": "Längere Messungen und bis zu 128 MiB pro Knoten für sehr schnelle Verbindungen."
+    }
+  },
+  "groups": {
+    "all": "Alle Knoten · {{count}}"
+  },
+  "actions": {
+    "selectVisible": "Sichtbare Knoten auswählen",
+    "clear": "Auswahl aufheben",
+    "start": "{{count}} Knoten testen",
+    "stop": "Test stoppen"
+  },
+  "labels": {
+    "current": "Aktuell"
+  },
+  "metrics": {
+    "fastest": "Schnellster Dauerdurchsatz",
+    "sustained": "Dauerdurchsatz P90",
+    "startup": "Anlauf",
+    "peak": "Spitze",
+    "latency": "TTFB",
+    "jitter": "Schwankung",
+    "traffic": "Verbrauchtes Datenvolumen"
+  },
+  "summary": {
+    "completed": "Abgeschlossen"
+  },
+  "status": {
+    "idle": "Bereit",
+    "queued": "In Warteschlange",
+    "running": "Wird getestet",
+    "completed": "Fertig",
+    "failed": "Fehlgeschlagen",
+    "cancelled": "Gestoppt"
+  },
+  "phases": {
+    "latency": "Latenz messen",
+    "startup": "Anlauf testen",
+    "probe": "Kapazität prüfen",
+    "capacity": "Grenzrate messen"
+  },
+  "confidence": {
+    "stable": {
+      "label": "Stabil",
+      "description": "Die letzten Messfenster sind konvergiert; der Dauerdurchsatz gilt als stabil."
+    },
+    "estimated": {
+      "label": "Geschätzt",
+      "description": "Das Limit wurde ohne klare Steigung oder stabiles Plateau erreicht; das Ergebnis ist eine Schätzung."
+    },
+    "lowerBound": {
+      "label": "Steigt noch",
+      "description": "Die Übertragung endete vor vollständiger Konvergenz; der angezeigte Durchsatz ist eine gemessene Untergrenze."
+    }
+  },
+  "empty": {
+    "loading": "Proxy-Knoten werden geladen…",
+    "noNodes": "Keine passenden testbaren Knoten",
+    "hint": "Gruppe wechseln oder Suchfilter anpassen."
+  }
+}

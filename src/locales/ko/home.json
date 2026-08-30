@@ -95,6 +95,8 @@
         "directMode": "직접 모드",
         "group": "그룹",
         "proxy": "프록시",
+        "searchProxy": "전역 노드 검색",
+        "noMatchingProxy": "일치하는 노드가 없습니다",
         "noActiveNode": "활성 프록시 노드 없음"
       }
     },

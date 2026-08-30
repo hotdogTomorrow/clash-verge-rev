@@ -765,6 +765,7 @@ pub async fn enhance() -> Result<(Mapping, HashSet<String>, HashMap<String, Resu
     let config = ensure_lan_bind_address(config);
 
     let config = cleanup_proxy_groups(config);
+    let config = crate::feat::inject_speedtest_workers(config)?;
     let config = use_sort(config);
 
     let mut exists_keys_set = HashSet::new();

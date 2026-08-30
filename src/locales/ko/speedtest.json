@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "단일 스트림 속도 테스트",
+    "kicker": "적응형 노드 벤치마크",
+    "headline": "각 노드의 실제 초기 속도와 한계를 확인하세요.",
+    "description": "노드마다 하나의 스트림을 사용하며 로컬 대역폭 경합을 막기 위해 여러 노드를 엄격히 하나씩 측정합니다. Cloudflare 페이로드를 적응형으로 조절해 작은 샘플은 초기 속도를, 큰 샘플은 지속 처리량을 보여 줍니다."
+  },
+  "controls": {
+    "profile": "테스트 프로필",
+    "profileHint": "정확도와 노드별 트래픽 상한 선택",
+    "execution": "노드 일정",
+    "executionHint": "로컬 대역폭 경합을 막기 위해 한 번에 한 노드만 측정합니다",
+    "sequential": "엄격한 순차 실행",
+    "nodes": "노드 선택",
+    "selected": "{{count}}개 선택됨",
+    "search": "노드, 유형 또는 제공자 검색"
+  },
+  "modes": {
+    "quick": {
+      "label": "빠르게",
+      "description": "큰 그룹을 빠르게 확인할 때 적합하며 노드당 최대 8 MiB를 사용합니다."
+    },
+    "balanced": {
+      "label": "균형",
+      "description": "32 MiB 상한의 기본 적응형 모드이며 느린 노드는 보통 훨씬 적게 사용합니다."
+    },
+    "extreme": {
+      "label": "최대",
+      "description": "매우 빠른 회선을 위해 더 길게 측정하며 노드당 최대 128 MiB를 사용합니다."
+    }
+  },
+  "groups": {
+    "all": "모든 노드 · {{count}}"
+  },
+  "actions": {
+    "selectVisible": "표시된 노드 선택",
+    "clear": "선택 해제",
+    "start": "노드 {{count}}개 테스트",
+    "stop": "테스트 중지"
+  },
+  "labels": {
+    "current": "현재"
+  },
+  "metrics": {
+    "fastest": "가장 빠른 지속 속도",
+    "sustained": "지속 속도 P90",
+    "startup": "초기 속도",
+    "peak": "최고 속도",
+    "latency": "TTFB",
+    "jitter": "지터",
+    "traffic": "사용 트래픽"
+  },
+  "summary": {
+    "completed": "완료"
+  },
+  "status": {
+    "idle": "대기",
+    "queued": "대기열",
+    "running": "측정 중",
+    "completed": "완료",
+    "failed": "실패",
+    "cancelled": "중지됨"
+  },
+  "phases": {
+    "latency": "지연 시간 측정 중",
+    "startup": "초기 속도 측정 중",
+    "probe": "회선 용량 탐색 중",
+    "capacity": "한계 속도 측정 중"
+  },
+  "confidence": {
+    "stable": {
+      "label": "안정됨",
+      "description": "마지막 측정 구간이 수렴하여 지속 속도 결과가 안정적인 것으로 판단됩니다."
+    },
+    "estimated": {
+      "label": "추정값",
+      "description": "명확한 상승이나 안정 구간 없이 제한에 도달하여 결과는 추정값입니다."
+    },
+    "lowerBound": {
+      "label": "상승 중",
+      "description": "완전히 수렴하기 전에 전송이 끝나 표시된 속도는 측정된 하한값입니다."
+    }
+  },
+  "empty": {
+    "loading": "프록시 노드 불러오는 중…",
+    "noNodes": "조건에 맞는 테스트 가능 노드가 없습니다",
+    "hint": "그룹을 바꾸거나 검색 조건을 조정하세요."
+  }
+}

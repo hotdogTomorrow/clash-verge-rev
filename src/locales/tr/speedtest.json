@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "Tek Akış Hız Testi",
+    "kicker": "Uyarlamalı düğüm karşılaştırması",
+    "headline": "Her düğümün gerçek başlangıç hızını ve sınırını görün.",
+    "description": "Düğüm başına tek akış kullanılır ve yerel bant genişliği rekabetini önlemek için düğümler kesinlikle sırayla test edilir. Uyarlamalı Cloudflare verileri başlangıç ve sürekli aktarım hızını gereksiz trafik harcamadan ölçer."
+  },
+  "controls": {
+    "profile": "Test profili",
+    "profileHint": "Doğruluğu ve düğüm başına trafik sınırını seçin",
+    "execution": "Düğüm zamanlama",
+    "executionHint": "Yerel bant genişliği rekabetini önlemek için tek seferde bir düğümü test eder",
+    "sequential": "Kesinlikle sıralı",
+    "nodes": "Düğüm seçin",
+    "selected": "{{count}} seçildi",
+    "search": "Düğüm, tür veya sağlayıcı ara"
+  },
+  "modes": {
+    "quick": {
+      "label": "Hızlı",
+      "description": "Büyük grupları düğüm başına en fazla 8 MiB ile taramak için uygundur."
+    },
+    "balanced": {
+      "label": "Dengeli",
+      "description": "32 MiB sınırlı uyarlamalı varsayılan; yavaş düğümler genellikle çok daha az kullanır."
+    },
+    "extreme": {
+      "label": "En yüksek",
+      "description": "Çok hızlı bağlantılar için daha uzun örnekler ve düğüm başına 128 MiB'a kadar kullanım."
+    }
+  },
+  "groups": {
+    "all": "Tüm düğümler · {{count}}"
+  },
+  "actions": {
+    "selectVisible": "Görünen düğümleri seç",
+    "clear": "Seçimi temizle",
+    "start": "{{count}} düğümü test et",
+    "stop": "Testi durdur"
+  },
+  "labels": {
+    "current": "Geçerli"
+  },
+  "metrics": {
+    "fastest": "En hızlı sürekli hız",
+    "sustained": "Sürekli P90",
+    "startup": "Başlangıç",
+    "peak": "Tepe",
+    "latency": "TTFB",
+    "jitter": "Titreşim",
+    "traffic": "Kullanılan trafik"
+  },
+  "summary": {
+    "completed": "Tamamlandı"
+  },
+  "status": {
+    "idle": "Hazır",
+    "queued": "Sırada",
+    "running": "Test ediliyor",
+    "completed": "Bitti",
+    "failed": "Başarısız",
+    "cancelled": "Durduruldu"
+  },
+  "phases": {
+    "latency": "Gecikme ölçülüyor",
+    "startup": "Başlangıç hızı ölçülüyor",
+    "probe": "Kapasite araştırılıyor",
+    "capacity": "Üst sınır ölçülüyor"
+  },
+  "confidence": {
+    "stable": {
+      "label": "Kararlı",
+      "description": "Son ölçüm pencereleri yakınsadı; sürekli aktarım sonucu kararlı kabul edilir."
+    },
+    "estimated": {
+      "label": "Tahmini",
+      "description": "Test belirgin bir yükseliş veya kararlı plato olmadan sınıra ulaştı; sonuç tahminidir."
+    },
+    "lowerBound": {
+      "label": "Hâlâ yükseliyor",
+      "description": "Aktarım tam yakınsamadan bitti; gösterilen hız ölçülen alt sınırdır."
+    }
+  },
+  "empty": {
+    "loading": "Proxy düğümleri yükleniyor…",
+    "noNodes": "Eşleşen test edilebilir düğüm yok",
+    "hint": "Grubu değiştirin veya arama filtresini ayarlayın."
+  }
+}

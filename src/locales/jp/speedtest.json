@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "シングルストリーム速度テスト",
+    "kicker": "適応型ノードベンチマーク",
+    "headline": "各ノードの本当の立ち上がりと上限を確認。",
+    "description": "ノードごとに1本のストリームを使用し、ローカル帯域の競合を避けるため複数ノードを厳密に順番どおり測定します。Cloudflareのペイロードを適応的に調整し、小さいサンプルで初速を、大きいサンプルで持続速度を測ります。"
+  },
+  "controls": {
+    "profile": "テストプロファイル",
+    "profileHint": "精度とノードごとの通信量上限を選択",
+    "execution": "ノードの実行順序",
+    "executionHint": "ローカル帯域の競合を避けるため1ノードずつ測定します",
+    "sequential": "完全な直列実行",
+    "nodes": "ノードを選択",
+    "selected": "{{count}}件を選択中",
+    "search": "ノード、種類、プロバイダーを検索"
+  },
+  "modes": {
+    "quick": {
+      "label": "クイック",
+      "description": "大きなグループの確認に最適。ノードごとに最大8 MiBを使用します。"
+    },
+    "balanced": {
+      "label": "標準",
+      "description": "上限32 MiBの適応型標準設定。低速ノードの使用量は通常これより少なくなります。"
+    },
+    "extreme": {
+      "label": "極限",
+      "description": "高速回線向けの長時間サンプル。ノードごとに最大128 MiBを使用します。"
+    }
+  },
+  "groups": {
+    "all": "すべてのノード · {{count}}"
+  },
+  "actions": {
+    "selectVisible": "表示中のノードを選択",
+    "clear": "選択を解除",
+    "start": "{{count}}ノードをテスト",
+    "stop": "テストを停止"
+  },
+  "labels": {
+    "current": "使用中"
+  },
+  "metrics": {
+    "fastest": "最速の持続速度",
+    "sustained": "持続速度 P90",
+    "startup": "初速",
+    "peak": "ピーク",
+    "latency": "TTFB",
+    "jitter": "ジッター",
+    "traffic": "使用通信量"
+  },
+  "summary": {
+    "completed": "完了"
+  },
+  "status": {
+    "idle": "待機",
+    "queued": "待機列",
+    "running": "測定中",
+    "completed": "完了",
+    "failed": "失敗",
+    "cancelled": "停止済み"
+  },
+  "phases": {
+    "latency": "遅延を測定中",
+    "startup": "初速を測定中",
+    "probe": "回線容量を確認中",
+    "capacity": "上限速度を測定中"
+  },
+  "confidence": {
+    "stable": {
+      "label": "安定",
+      "description": "最後の測定ウィンドウが収束し、持続速度は安定していると判断されました。"
+    },
+    "estimated": {
+      "label": "推定値",
+      "description": "明確な上昇や安定したプラトーに達する前に上限となったため、結果は推定値です。"
+    },
+    "lowerBound": {
+      "label": "上昇中",
+      "description": "十分に収束する前に転送が終了したため、表示速度は測定できた下限値です。"
+    }
+  },
+  "empty": {
+    "loading": "プロキシノードを読み込み中…",
+    "noNodes": "条件に一致する測定可能なノードがありません",
+    "hint": "グループを切り替えるか、検索条件を調整してください。"
+  }
+}
